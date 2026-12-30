@@ -1,6 +1,11 @@
 {
  "portal": [
   {
+   "v": "2026.12.30-V1.6",
+   "f": "30-dic-2026",
+   "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador."
+  },
+  {
    "v": "2026.12.30-V1.5",
    "f": "30-dic-2026",
    "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión."
@@ -33,6 +38,11 @@
  ],
  "formatos": [
   {
+   "v": "2026.12.30-V2.3",
+   "f": "30-dic-2026",
+   "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador."
+  },
+  {
    "v": "2026.12.30-V2.2",
    "f": "30-dic-2026",
    "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión. Ya se puede cerrar sesión desde Formatos."
@@ -59,6 +69,11 @@
   }
  ],
  "ingenieria": [
+  {
+   "v": "2026.12.30-V2.3",
+   "f": "30-dic-2026",
+   "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador."
+  },
   {
    "v": "2026.12.30-V2.2",
    "f": "30-dic-2026",
@@ -87,6 +102,11 @@
  ],
  "pmo": [
   {
+   "v": "2026.12.30-V1.5",
+   "f": "30-dic-2026",
+   "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador. Botón Guardar siempre visible en los cronogramas, con ⌘S o Ctrl+S, y aviso de cuándo se guardó. Corrige que al volver a la pestaña los botones de guardar no respondieran por unos segundos."
+  },
+  {
    "v": "2026.12.30-V1.4",
    "f": "30-dic-2026",
    "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión. Al actualizar ya no se mezclan archivos guardados de versiones distintas."
@@ -113,6 +133,11 @@
   }
  ],
  "noc": [
+  {
+   "v": "2026-12-30 · r143",
+   "f": "30-dic-2026",
+   "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador."
+  },
   {
    "v": "2026-12-30 · r142",
    "f": "30-dic-2026",
