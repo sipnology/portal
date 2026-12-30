@@ -1,0 +1,124 @@
+{
+ "portal": [
+  {
+   "v": "2026.12.30-V1.4",
+   "f": "30-dic-2026",
+   "t": "Muestra el tipo de usuario junto al nombre. Control de versiones de todas las plataformas para el administrador. Avisa cuando hay una versión nueva y la actualiza con un botón."
+  },
+  {
+   "v": "2026.12.30-V1.3",
+   "f": "30-dic-2026",
+   "t": "Tarjeta de la PMO."
+  },
+  {
+   "v": "2026.12.30-V1.2",
+   "f": "30-dic-2026",
+   "t": "Tarjeta de Ingeniería. El título dice Portal de empleado."
+  },
+  {
+   "v": "2026.12.29-V1.1",
+   "f": "29-dic-2026",
+   "t": "Entrar una sola vez: el portal abre Cotizador, Formatos y NOC sin pedir otra vez la cuenta."
+  },
+  {
+   "v": "2026.12.29-V1.0",
+   "f": "29-dic-2026",
+   "t": "Primera versión: acceso con cuenta de Microsoft 365 y tarjetas de los aplicativos. No entran proveedores."
+  }
+ ],
+ "formatos": [
+  {
+   "v": "2026.12.30-V2.1",
+   "f": "30-dic-2026",
+   "t": "Muestra el tipo de usuario junto al nombre y control de versiones para el administrador. Avisa cuando hay una versión nueva y la actualiza con un botón."
+  },
+  {
+   "v": "2026.12.29-V2.0",
+   "f": "29-dic-2026",
+   "t": "Rediseño: Mis solicitudes, Por autorizar, Todas, seguimiento de cada solicitud, datos de la última solicitud, recordatorio al jefe, tema claro y oscuro, y uso en celular."
+  },
+  {
+   "v": "2026.12.29-V1.1",
+   "f": "29-dic-2026",
+   "t": "Entra con la sesión del Portal."
+  },
+  {
+   "v": "V1",
+   "f": "2026",
+   "t": "Versión anterior: vacaciones, viáticos, capacitación, licencias y firma de correo."
+  }
+ ],
+ "ingenieria": [
+  {
+   "v": "2026.12.30-V2.1",
+   "f": "30-dic-2026",
+   "t": "Control de versiones para el administrador, al tocar tu nombre. Avisa cuando hay una versión nueva y la actualiza con un botón."
+  },
+  {
+   "v": "2026.12.30-V2.0",
+   "f": "30-dic-2026",
+   "t": "Rediseño con el mismo estilo de las demás plataformas. Los avisos ya no se atrasan ni se pierden, y el resumen semanal lleva el tablero completo por correo y Teams."
+  },
+  {
+   "v": "2026.12.29-V1.1",
+   "f": "29-dic-2026",
+   "t": "Entra con la sesión del Portal."
+  },
+  {
+   "v": "1.0.0",
+   "f": "2026",
+   "t": "Versión original: actividades, tablero, catálogos, equipo, autorizaciones de fecha y avisos."
+  }
+ ],
+ "pmo": [
+  {
+   "v": "2026.12.30-V1.3",
+   "f": "30-dic-2026",
+   "t": "Eliminar definitivamente cronogramas y tareas desde donde se restauran. Control de versiones para el administrador. Avisa cuando hay una versión nueva y la actualiza con un botón."
+  },
+  {
+   "v": "2026.12.30-V1.2",
+   "f": "30-dic-2026",
+   "t": "Opciones de cada cronograma desde la lista: exportar a PDF, Project o Excel, copiar, ligar y eliminar."
+  },
+  {
+   "v": "2026.12.30-V1.1",
+   "f": "30-dic-2026",
+   "t": "Cronogramas independientes. Lee archivos .mpp, .xml y Excel, y exporta a Project y a Excel con fórmulas. Fases de varios niveles y recursos."
+  },
+  {
+   "v": "2026.12.30-V1.0",
+   "f": "30-dic-2026",
+   "t": "Primera versión: clientes, proyectos, tablero de tareas, Gantt, órdenes de compra, facturas, archivos por proyecto, autorizaciones y reportes."
+  }
+ ],
+ "noc": [
+  {
+   "v": "2026-12-30 · r141",
+   "f": "30-dic-2026",
+   "t": "Control de versiones para el administrador, al tocar tu nombre o desde el menú de perfil. Avisa cuando hay una versión nueva y la actualiza con un botón."
+  },
+  {
+   "v": "2026-12-29 · r140",
+   "f": "29-dic-2026",
+   "t": "Rediseño: lista de tickets por SLA, filtros por estado, tema claro y oscuro, y uso en celular. Corrige el error que impedía crear tickets."
+  },
+  {
+   "v": "2026-12-29 · r139 con Portal",
+   "f": "29-dic-2026",
+   "t": "Entra con la sesión del Portal."
+  },
+  {
+   "v": "2026-09-30 · r139",
+   "f": "30-sep-2026",
+   "t": "Versión anterior al rediseño."
+  }
+ ],
+ "funnel": [
+  {
+   "v": "Actual",
+   "f": "2026",
+   "t": "Se conserva como está. Se agregó al Portal el 29-dic-2026."
+  }
+ ]
+}
