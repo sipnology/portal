@@ -1,4 +1,4 @@
-/* Portal Sipnology · control de versiones compartido. Lo cargan Portal, Formatos, NOC, Ingeniería y PMO.
+/* Portal Sipnology · control de versiones compartido. Lo cargan Portal, Formatos, NOC, Ingeniería, PMO, Planos y Firma.
    Uso: (window.SIPV=window.SIPV||[]).push({el, app, cuenta, nombre, rol, jefe, opciones:[{t,f}], salir}). Pone el mismo botón y menú de usuario del Cotizador dentro de `el`.
    El control de versiones solo aparece para sus dueños.
    Si algo falla, el aplicativo sigue igual. El historial vive en versiones.json; el del Cotizador se lee de su propia página. */
@@ -6,7 +6,7 @@
   'use strict';
   if(window.parent!==window)return;
   var DUENOS=['fernando.fernandez@sipnology.com.mx'],META=/<meta name="sip-version" content="([^"]+)"/;
-  var APPS=[['portal','Portal','/portal/',META,'portal'],['cotizador','Cotizador','/cotizador/',/const APP_BUILD='([^']+)'/,'cotizador'],['formatos','Formatos','/Formatos/',META,'Formatos'],['ingenieria','Ingeniería','/Ingenieria/',META,'Ingenieria'],['pmo','PMO','/PMO/',META,'PMO'],['noc','Tickets NOC','/NOC/',META,'NOC'],['funnel','Funnel comercial','/Funnel/',null,'Funnel']];
+  var APPS=[['portal','Portal','/portal/',META,'portal'],['cotizador','Cotizador','/cotizador/',/const APP_BUILD='([^']+)'/,'cotizador'],['formatos','Formatos','/Formatos/',META,'Formatos'],['ingenieria','Ingeniería','/Ingenieria/',META,'Ingenieria'],['pmo','PMO','/PMO/',META,'PMO'],['noc','Tickets NOC','/NOC/',META,'NOC'],['funnel','Funnel comercial','/Funnel/',null,'Funnel'],['planos','Planos','/Planos/',META,'Planos'],['firma','Firma de correo','/Firma/',META,'Firma']];
   var A={},pub={},hist=null,dlg=null,act='',ops=null,cargada=(document.querySelector('meta[name="sip-version"]')||{}).content||'';
   APPS.forEach(function(a){A[a[0]]={k:a[0],n:a[1],u:a[2],re:a[3],repo:a[4]};});
   function E(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}

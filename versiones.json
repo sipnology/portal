@@ -1,6 +1,11 @@
 {
  "portal": [
   {
+   "v": "2026.12.30-V1.7",
+   "f": "30-dic-2026",
+   "t": "Nueva sección Herramientas, debajo de las aplicaciones, con Planos y Firma de correo."
+  },
+  {
    "v": "2026.12.30-V1.6",
    "f": "30-dic-2026",
    "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador."
@@ -37,6 +42,11 @@
   }
  ],
  "formatos": [
+  {
+   "v": "2026.12.30-V2.4",
+   "f": "30-dic-2026",
+   "t": "La firma de correo se mudó a Herramientas en el portal. Los datos que ya tenías capturados pasan solos."
+  },
   {
    "v": "2026.12.30-V2.3",
    "f": "30-dic-2026",
@@ -169,6 +179,30 @@
    "v": "Actual",
    "f": "2026",
    "t": "Se conserva como está. Se agregó al Portal el 29-dic-2026."
+  }
+ ],
+ "planos": [
+  {
+   "v": "2026.12.30-V2.0",
+   "f": "30-dic-2026",
+   "t": "Entra con la sesión del Portal. Planos en SharePoint: carpetas, subir, abrir, guardar, renombrar, mover, eliminar, versiones anteriores y liga para compartir. También PDF e imágenes a SharePoint. Sigue abriendo y guardando en la computadora."
+  },
+  {
+   "v": "V1.1",
+   "f": "30-dic-2026",
+   "t": "Mover símbolos completos (círculo con su texto) arrastrando o con el botón Mover de lugar."
+  },
+  {
+   "v": "V1.0",
+   "f": "30-dic-2026",
+   "t": "Primera versión: abrir, ver capas, medir, dibujar, editar, guardar DWG y DXF, y exportar a PDF, PNG y JPG."
+  }
+ ],
+ "firma": [
+  {
+   "v": "2026.12.30-V1.0",
+   "f": "30-dic-2026",
+   "t": "Primera versión como herramienta propia: antes estaba dentro de Formatos. Toma nombre, cargo, teléfono y correo de tu cuenta de Microsoft."
   }
  ]
 }
