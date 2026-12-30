@@ -10,6 +10,9 @@
   if(R==='funnel'){var p=null;try{p=JSON.parse(localStorage.getItem(PASE)||'null');}catch(e){}var ed=Date.now()-(+(p&&p.at)||0);if(!p||!/@sipnology\.com\.mx$/i.test(String(p.cuenta||''))||ed<0||ed>12*3600e3){document.documentElement.style.visibility='hidden';location.replace('/portal/');}return;}
   if(typeof msal==='undefined'||!msal.PublicClientApplication)return;
   var P=msal.PublicClientApplication.prototype,cerrado=false;
+  /* grupo Administradores de plataformas: quién ve control de versiones y diagnóstico. Se cambia en Entra o en myaccount.microsoft.com/groups */
+  var PLAT='cec11d9b-999b-425b-8181-f490c27956c8';
+  function marca(a){try{var c=a&&a.idTokenClaims,u=String(a&&a.username||'').toLowerCase();if(!u||!c||!Array.isArray(c.groups))return;if(c.groups.indexOf(PLAT)>-1)localStorage.setItem('sip_plat',u);else if(localStorage.getItem('sip_plat')===u)localStorage.removeItem('sip_plat');}catch(e){}}
   function esNoc(c){return !!c&&Array.isArray(c.groups)&&c.groups.indexOf(G)>-1;}
   function E(t){var d=document.createElement('i');d.textContent=t;return d.innerHTML;}
   function cierra(app,cta){
@@ -21,12 +24,12 @@
       document.getElementById('sipgo').onclick=async function(){this.disabled=true;try{if(app.clearCache)await app.clearCache(cta?{account:cta}:undefined);}catch(e){}try{await app.loginRedirect({scopes:['openid','profile'],prompt:'select_account'});}catch(e){location.reload();}};};
     if(document.body)pinta();else document.addEventListener('DOMContentLoaded',pinta);
   }
-  function revisa(app,r){var c=r&&(r.idTokenClaims||(r.account&&r.account.idTokenClaims));if(!esNoc(c))return false;cierra(app,r.account);return true;}
+  function revisa(app,r){var c=r&&(r.idTokenClaims||(r.account&&r.account.idTokenClaims));if(!esNoc(c)){marca(r&&r.account&&(r.idTokenClaims?{username:r.account.username,idTokenClaims:r.idTokenClaims}:r.account));return false;}cierra(app,r.account);return true;}
   ['handleRedirectPromise','acquireTokenSilent','acquireTokenPopup','loginPopup','ssoSilent'].forEach(function(n){var o=P[n];if(typeof o!=='function')return;P[n]=async function(){if(cerrado)return NUNCA();var r=await o.apply(this,arguments);return revisa(this,r)?NUNCA():r;};});
   var ini=P.initialize;if(typeof ini!=='function')return;
   P.initialize=async function(){
     var r=await ini.apply(this,arguments),l=this.getAllAccounts(),yo=this;
-    for(var i=0;i<l.length;i++)if(esNoc(l[i].idTokenClaims)){cierra(yo,l[i]);return NUNCA();}
+    for(var i=0;i<l.length;i++){if(esNoc(l[i].idTokenClaims)){cierra(yo,l[i]);return NUNCA();}marca(l[i]);}
     /* sesión guardada de antes: su token puede no decir el grupo. Se renueva una vez cada 8 horas por aplicativo */
     var a=l.filter(function(x){return x.idTokenClaims&&/@sipnology\.com\.mx$/i.test(x.username||'');})[0],m=null;try{m=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
     if(a&&navigator.onLine!==false&&!/[#&?](code|error)=/.test(location.hash)&&!(m&&m.c===a.username&&Date.now()-m.at<8*3600e3&&Date.now()>=m.at)){
