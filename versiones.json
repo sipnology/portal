@@ -90,6 +90,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V2.4",
+   "f": "30-dic-2026",
+   "t": "Respaldo de avisos: si el proceso automático lleva más de una hora sin correr, los pendientes salen al abrir el director la plataforma, sin repetirse."
+  },
+  {
    "v": "2026.12.30-V2.3",
    "f": "30-dic-2026",
    "t": "Menú de usuario con el mismo tamaño de letra, espacios y colores que el del Cotizador."
