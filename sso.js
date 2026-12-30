@@ -12,12 +12,17 @@
   function pase(){try{var p=JSON.parse(localStorage.getItem(K)||'null'),c=String(p&&p.cuenta||'').trim().toLowerCase(),e=Date.now()-(+(p&&p.at)||0);return /@sipnology\.com\.mx$/.test(c)&&e>=0&&e<MAX?{c:c,e:e}:null;}catch(x){return null;}}
   function vuelta(){try{return /[#&?](code|error)=/.test(location.hash)&&!window.opener&&Date.now()-(+sessionStorage.getItem(T)||0)<3e5;}catch(x){return false;}}
   /* Safari nunca deja confirmar en silencio: si acaba de llegar del portal se va directo a Microsoft, sin esperar. 'sip_sso_prueba' reproduce ese caso */
-  function sinSilencio(){try{if(sessionStorage.getItem('sip_sso_prueba'))return true;}catch(x){}var u=navigator.userAgent,p=pase();return !!p&&p.e<12e4&&/Safari\//.test(u)&&!/Chrom|CriOS|FxiOS|Edg|Android/.test(u);}
+  function prueba(){try{return !!sessionStorage.getItem('sip_sso_prueba');}catch(x){return false;}}
+  function sinSilencio(){if(prueba())return true;var u=navigator.userAgent,p=pase();return !!p&&p.e<12e4&&/Safari\//.test(u)&&!/Chrom|CriOS|FxiOS|Edg|Android/.test(u);}
   async function entrar(app){
     if(vuelta()){var v=await app.handleRedirectPromise();if(v&&v.account&&app.setActiveAccount)app.setActiveAccount(v.account);try{sessionStorage.removeItem(T);}catch(x){}return;}
-    var p=pase();if(!p||navigator.onLine===false||/[#&?](code|error)=/.test(location.hash)||app.getAllAccounts().length)return;
+    var p=pase();if(!p||navigator.onLine===false||/[#&?](code|error)=/.test(location.hash))return;
+    /* ya hay sesión guardada: si es de otra persona no se toca; si es la misma y acaba de llegar del portal, se comprueba que siga viva */
+    var l=app.getAllAccounts();if(l.length&&(p.e>=12e4||l.some(function(a){return String(a.username||'').toLowerCase()!==p.c;})))return;
     var req={scopes:['openid','profile'],loginHint:p.c};
-    try{if(sinSilencio())throw {errorCode:'sin_confirmacion_silenciosa'};var r=await app.ssoSilent(req);if(r&&r.account&&String(r.account.username).toLowerCase()===p.c){if(app.setActiveAccount)app.setActiveAccount(r.account);try{sessionStorage.removeItem(T);}catch(x){}}
+    try{var r=null,sin=sinSilencio();if(l.length&&!prueba())try{r=await app.acquireTokenSilent({scopes:req.scopes,account:l[0],forceRefresh:true});}catch(x){}
+      if(!r&&sin)throw {errorCode:'sin_confirmacion_silenciosa'};
+      if(!r)r=await app.ssoSilent(req);if(r&&r.account&&String(r.account.username).toLowerCase()===p.c){if(app.setActiveAccount)app.setActiveAccount(r.account);try{sessionStorage.removeItem(T);}catch(x){}}
       else if(r&&r.account&&app.clearCache)await app.clearCache({account:r.account});}
     catch(e){console.warn('SSO del portal:',e&&(e.errorCode||e.message));
       /* Safari bloquea la confirmación en silencio: si acaba de llegar del portal, va y regresa de Microsoft una sola vez */
