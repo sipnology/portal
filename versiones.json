@@ -105,6 +105,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V2.7",
+   "f": "30-dic-2026",
+   "t": "Administrar la plataforma ya no depende de ser director. Los administradores entran a Equipo, Alertas y Catálogos sin estar en la lista Equipo y sin recibir avisos."
+  },
+  {
    "v": "2026.12.30-V2.6",
    "f": "30-dic-2026",
    "t": "Diagnóstico y registros para los administradores: revisa sesión, SharePoint y versión, y muestra fallos, problemas de conexión y quién hizo qué. Está en el menú de tu nombre."
