@@ -13,7 +13,7 @@
   function vuelta(){try{return /[#&?](code|error)=/.test(location.hash)&&!window.opener&&Date.now()-(+sessionStorage.getItem(T)||0)<3e5;}catch(x){return false;}}
   /* Safari nunca deja confirmar en silencio: si acaba de llegar del portal se va directo a Microsoft, sin esperar. 'sip_sso_prueba' reproduce ese caso */
   function prueba(){try{return !!sessionStorage.getItem('sip_sso_prueba');}catch(x){return false;}}
-  function sinSilencio(){if(prueba())return true;var u=navigator.userAgent,p=pase();return !!p&&p.e<12e4&&/Safari\//.test(u)&&!/Chrom|CriOS|FxiOS|Edg|Android/.test(u);}
+  function sinSilencio(){if(prueba())return true;var u=navigator.userAgent,p=pase();return !!p&&p.e<12e4&&(/Safari\//.test(u)||navigator.standalone===true)&&!/Chrom|CriOS|FxiOS|Edg|Android/.test(u);}
   async function entrar(app){
     if(vuelta()){var v=await app.handleRedirectPromise();if(v&&v.account&&app.setActiveAccount)app.setActiveAccount(v.account);try{sessionStorage.removeItem(T);}catch(x){}return;}
     var p=pase();if(!p||navigator.onLine===false||/[#&?](code|error)=/.test(location.hash))return;
