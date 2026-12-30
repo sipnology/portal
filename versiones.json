@@ -1,6 +1,11 @@
 {
  "portal": [
   {
+   "v": "2026.12.30-V1.5",
+   "f": "30-dic-2026",
+   "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión."
+  },
+  {
    "v": "2026.12.30-V1.4",
    "f": "30-dic-2026",
    "t": "Muestra el tipo de usuario junto al nombre. Control de versiones de todas las plataformas para el administrador. Avisa cuando hay una versión nueva y la actualiza con un botón."
@@ -28,6 +33,11 @@
  ],
  "formatos": [
   {
+   "v": "2026.12.30-V2.2",
+   "f": "30-dic-2026",
+   "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión. Ya se puede cerrar sesión desde Formatos."
+  },
+  {
    "v": "2026.12.30-V2.1",
    "f": "30-dic-2026",
    "t": "Muestra el tipo de usuario junto al nombre y control de versiones para el administrador. Avisa cuando hay una versión nueva y la actualiza con un botón."
@@ -49,6 +59,11 @@
   }
  ],
  "ingenieria": [
+  {
+   "v": "2026.12.30-V2.2",
+   "f": "30-dic-2026",
+   "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión."
+  },
   {
    "v": "2026.12.30-V2.1",
    "f": "30-dic-2026",
@@ -72,6 +87,11 @@
  ],
  "pmo": [
   {
+   "v": "2026.12.30-V1.4",
+   "f": "30-dic-2026",
+   "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión. Al actualizar ya no se mezclan archivos guardados de versiones distintas."
+  },
+  {
    "v": "2026.12.30-V1.3",
    "f": "30-dic-2026",
    "t": "Eliminar definitivamente cronogramas y tareas desde donde se restauran. Control de versiones para el administrador. Avisa cuando hay una versión nueva y la actualiza con un botón."
@@ -93,6 +113,11 @@
   }
  ],
  "noc": [
+  {
+   "v": "2026-12-30 · r142",
+   "f": "30-dic-2026",
+   "t": "Botón y menú de usuario iguales a los del Cotizador: tipo de usuario, versión cargada y publicada, historial de cambios y cerrar sesión. Ver como administrador, operador o cliente está en ese menú."
+  },
   {
    "v": "2026-12-30 · r141",
    "f": "30-dic-2026",
