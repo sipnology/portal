@@ -95,6 +95,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V2.5",
+   "f": "30-dic-2026",
+   "t": "Los avisos corren solos cada 15 minutos en Power Automate, de 7:05 a 20:50 en días hábiles. Ya no dependen de GitHub ni de que alguien abra la plataforma."
+  },
+  {
    "v": "2026.12.30-V2.4",
    "f": "30-dic-2026",
    "t": "Respaldo de avisos: si el proceso automático lleva más de una hora sin correr, los pendientes salen al abrir el director la plataforma, sin repetirse."
