@@ -35,6 +35,12 @@
      si Microsoft no confirma, el NOC la borra y muestra su acceso de siempre. */
   (function(){if(!/^\/NOC\/?/i.test(location.pathname))return;try{var p=pase(),C='sip_tkt_auth_at';if(!p||+sessionStorage.getItem(C)>Date.now()-9e6||(/[#&?](code|error)=/.test(location.hash)&&!vuelta()))return;
     for(var i=0;i<sessionStorage.length;i++){var o=null;try{o=JSON.parse(sessionStorage.getItem(sessionStorage.key(i)));}catch(x){}if(o&&o.username&&String(o.username).toLowerCase()!==p.c)return;}
-    sessionStorage.setItem(C,String(Date.now()));}catch(x){}})();
+    sessionStorage.setItem(C,String(Date.now()));
+    /* mientras se confirma, el acceso del NOC dice que está entrando en vez de mostrar el botón; si no se logra, vuelve a su estado normal */
+    var g=document.getElementById('authGate'),m=document.getElementById('gateMsg'),b=document.getElementById('btnLogin');if(!g||!m||!b)return;
+    var txt=m.innerHTML,ini0=Date.now();m.textContent='Entrando con tu sesión del portal…';m.setAttribute('role','status');b.style.display='none';
+    var t=setInterval(function(){var dentro=g.classList.contains('hide'),marca=null;try{marca=sessionStorage.getItem(C);}catch(x){}
+      if(!dentro&&marca&&Date.now()-ini0<2e4)return;clearInterval(t);b.style.display='';if(m.textContent.indexOf('Entrando con tu sesión')===0)m.innerHTML=txt;},200);
+  }catch(x){}})();
   P.initialize=async function(){var r=await ini.apply(this,arguments);if(!this.__sso)this.__sso=entrar(this).catch(function(){});await this.__sso;return r;};
 })();
