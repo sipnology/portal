@@ -1,6 +1,11 @@
 {
  "portal": [
   {
+   "v": "2026.12.30-V1.9",
+   "f": "30-dic-2026",
+   "t": "El personal del NOC y los proveedores solo pueden usar Tickets NOC: se les cierra el paso en todos los aplicativos y herramientas, aunque tengan la liga directa."
+  },
+  {
    "v": "2026.12.30-V1.8",
    "f": "30-dic-2026",
    "t": "Se instala en el celular o la computadora como una app: ícono propio, pantalla completa y los aplicativos abren dentro. Opción «Instalar el portal» al tocar tu nombre."
