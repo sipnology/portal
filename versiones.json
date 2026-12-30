@@ -105,6 +105,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V2.8",
+   "f": "30-dic-2026",
+   "t": "En Equipo, solo el director da de alta, da de baja y cambia a los integrantes. Los administradores la ven en modo de consulta."
+  },
+  {
    "v": "2026.12.30-V2.7",
    "f": "30-dic-2026",
    "t": "Administrar la plataforma ya no depende de ser director. Los administradores entran a Equipo, Alertas y Catálogos sin estar en la lista Equipo y sin recibir avisos."
