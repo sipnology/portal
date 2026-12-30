@@ -1,6 +1,11 @@
 {
  "portal": [
   {
+   "v": "2026.12.30-V2.0",
+   "f": "30-dic-2026",
+   "t": "Manual de ayuda integrado en el Portal, Cotizador, Formatos, Ingeniería, PMO y Planos: botón Ayuda con buscador, temas y respuestas según tu perfil."
+  },
+  {
    "v": "2026.12.30-V1.9",
    "f": "30-dic-2026",
    "t": "El personal del NOC y los proveedores solo pueden usar Tickets NOC: se les cierra el paso en todos los aplicativos y herramientas, aunque tengan la liga directa."
