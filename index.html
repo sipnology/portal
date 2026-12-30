@@ -34,7 +34,9 @@ button{font:inherit;color:inherit;cursor:pointer}ul{list-style:none;margin:0;pad
 /* Portal Sipnology · fase 1. Solo identifica al empleado y abre los aplicativos: no lee archivos ni correo.
    La sesión vive en sessionStorage a propósito: los aplicativos comparten dominio y leen la primera cuenta de localStorage. */
 const CFG={clientId:'8a2263cd-b3c6-4f76-b5b5-e2c1998477ae',tenantId:'7e4245e5-225d-4ad0-9cf3-276fcc694c15',dom:'@sipnology.com.mx',excluidos:'8084d668-8d16-4336-b3e6-987791a42b35'/* grupo Proveedores en Entra */};
-const SC={scopes:['User.Read']},K_HINT='sip_portal_cuenta',K_TEMA='sip_portal_tema';
+const SC={scopes:['User.Read']},K_HINT='sip_portal_cuenta',K_TEMA='sip_portal_tema',K_SSO='sip_portal_sso';
+/* aviso para los aplicativos: qué cuenta entró y cuándo. No es una credencial; cada aplicativo la confirma con Microsoft */
+const pase=()=>{if(acc)ls.s(K_SSO,JSON.stringify({cuenta:correo(acc),at:Date.now()}));};
 const $=i=>document.getElementById(i);
 const ls={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 let app=null,acc=null,k;
@@ -45,14 +47,15 @@ $('th').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'li
 function ver(v){document.querySelectorAll('.sc').forEach(s=>s.classList.toggle('on',s.id===v));}
 function acceso(msg,ocupado){ver('acceso');$('am').textContent=msg||'';$('am').hidden=!msg;$('en').disabled=!!ocupado;$('en').textContent=ocupado?'Verificando tu sesión…':'Iniciar sesión con Microsoft 365';}
 const correo=a=>String((a.idTokenClaims&&a.idTokenClaims.preferred_username)||a.username||'').trim().toLowerCase();
-function entrar(a){acc=a;const c=correo(a);const prov=((a.idTokenClaims||{}).groups||[]).includes(CFG.excluidos);if(prov||!c.endsWith(CFG.dom)){ls.s(K_HINT,null);$('xt').textContent=prov?'Tu cuenta no tiene acceso al portal':'Este portal es solo para empleados';$('xp').textContent=prov?'está registrada como proveedor. Si atiendes tickets, entra directo a Tickets NOC.':'no es una cuenta de Sipnology. Si eres cliente, usa Tickets NOC con el correo con el que te invitaron.';$('xc').textContent=c;ver('externo');return;}
-  ls.s(K_HINT,c);const n=String(a.name||c.split('@')[0]).trim(),p=n.split(/\s+/);$('h1').textContent='Hola, '+p[0];$('un').textContent=p[0];$('av').textContent=(p[0][0]+(p[1]?p[1][0]:'')).toUpperCase();$('mnn').textContent=n;$('mnc').textContent=c;$('us').setAttribute('aria-label','Cuenta de '+n);ver('inicio');}
+function entrar(a){acc=a;const c=correo(a);const prov=((a.idTokenClaims||{}).groups||[]).includes(CFG.excluidos);if(prov||!c.endsWith(CFG.dom)){acc=null;ls.s(K_HINT,null);ls.s(K_SSO,null);$('xt').textContent=prov?'Tu cuenta no tiene acceso al portal':'Este portal es solo para empleados';$('xp').textContent=prov?'está registrada como proveedor. Si atiendes tickets, entra directo a Tickets NOC.':'no es una cuenta de Sipnology. Si eres cliente, usa Tickets NOC con el correo con el que te invitaron.';$('xc').textContent=c;ver('externo');return;}
+  ls.s(K_HINT,c);pase();const n=String(a.name||c.split('@')[0]).trim(),p=n.split(/\s+/);$('h1').textContent='Hola, '+p[0];$('un').textContent=p[0];$('av').textContent=(p[0][0]+(p[1]?p[1][0]:'')).toUpperCase();$('mnn').textContent=n;$('mnc').textContent=c;$('us').setAttribute('aria-label','Cuenta de '+n);ver('inicio');}
 const err=e=>{const c=String((e&&(e.errorCode||'')+' '+(e.errorMessage||e.message))||'');return /user_cancel|access_denied/.test(c)?'No se completó el inicio de sesión. Inténtalo de nuevo.':/AADSTS65001|consent/i.test(c)?'Falta que un administrador apruebe el portal en Microsoft 365.':/network|fetch|timeout|timed_out/i.test(c)?'No hay conexión con Microsoft. Revisa tu internet e inténtalo de nuevo.':'No se pudo iniciar sesión. Inténtalo de nuevo.';};
 async function login(otra){if(!app)return;acceso('',true);try{await app.loginRedirect({...SC,...(otra?{prompt:'select_account'}:{})});}catch(e){console.error(e);acceso(err(e));}}
 $('en').onclick=()=>app?login(false):location.reload();$('ot').onclick=()=>login(true);
-$('so').onclick=async()=>{ls.s(K_HINT,null);menu(false);try{await app.logoutRedirect({account:acc,postLogoutRedirectUri:location.origin+location.pathname});}catch(e){console.error(e);acceso('No se pudo cerrar la sesión. Cierra el navegador para salir.');}};
+$('so').onclick=async()=>{ls.s(K_HINT,null);ls.s(K_SSO,null);menu(false);try{await app.logoutRedirect({account:acc,postLogoutRedirectUri:location.origin+location.pathname});}catch(e){console.error(e);acceso('No se pudo cerrar la sesión. Cierra el navegador para salir.');}};
 function menu(on){$('mn').hidden=!on;$('us').setAttribute('aria-expanded',on);}
 $('us').onclick=e=>{e.stopPropagation();menu($('mn').hidden);};document.addEventListener('click',e=>{if(!$('mn').contains(e.target))menu(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mn').hidden){menu(false);$('us').focus();}});
+document.querySelectorAll('.hit').forEach(a=>{a.addEventListener('click',pase);a.addEventListener('auxclick',pase);});
 document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);toast('Liga copiada');}catch(e){toast(b.dataset.u);}});
 /* forceRefresh: así una cuenta agregada al grupo Proveedores pierde el acceso en su siguiente visita */
 /* la respuesta de la verificación silenciosa llega a esta misma página dentro de un marco oculto: ahí no se arranca nada */
