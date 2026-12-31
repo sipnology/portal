@@ -105,6 +105,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V2.9",
+   "f": "30-dic-2026",
+   "t": "En Equipo, solo los administradores de la plataforma agregan, cambian o dan de baja a la gente. SharePoint también lo exige."
+  },
+  {
    "v": "2026.12.30-V2.8",
    "f": "30-dic-2026",
    "t": "En Equipo, solo el director da de alta, da de baja y cambia a los integrantes. Los administradores la ven en modo de consulta."
