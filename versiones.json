@@ -105,6 +105,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V3.1",
+   "f": "30-dic-2026",
+   "t": "El diagnóstico lo ven solo los directores y administradores de Ingeniería, sin depender de otro grupo."
+  },
+  {
    "v": "2026.12.30-V3.0",
    "f": "30-dic-2026",
    "t": "Ingeniería tiene su propia lista de administradores, en Equipo. Al agregar o quitar a alguien, sus grupos y accesos en Microsoft se actualizan solos."
@@ -171,6 +176,11 @@
   }
  ],
  "pmo": [
+  {
+   "v": "2026.12.30-V1.7",
+   "f": "30-dic-2026",
+   "t": "Todos los directores de la PMO ven Diagnóstico y registros, sin depender de otro grupo."
+  },
   {
    "v": "2026.12.30-V1.6",
    "f": "30-dic-2026",
