@@ -105,6 +105,11 @@
  ],
  "ingenieria": [
   {
+   "v": "2026.12.30-V3.0",
+   "f": "30-dic-2026",
+   "t": "Ingeniería tiene su propia lista de administradores, en Equipo. Al agregar o quitar a alguien, sus grupos y accesos en Microsoft se actualizan solos."
+  },
+  {
    "v": "2026.12.30-V2.9",
    "f": "30-dic-2026",
    "t": "En Equipo, solo los administradores de la plataforma agregan, cambian o dan de baja a la gente. SharePoint también lo exige."
